@@ -5,23 +5,52 @@
     "highlight": "Deployed on Vercel with fast loads and mobile-first UI for better conversions.",
     "tech": ["HTML", "CSS", "JavaScript", "Vercel"],
     "links": {
-      "demo": "https://bn-diagnostic.vercel.app/"
+      "demo": "https://bn-diagnostic.vercel.app/",
+      "github": "https://github.com/Balaji30589kl/BN-Diagnostic.git"
     },
-    "featured": true
+    "featured": true,
+    "category": "freelance"
+  },
+  {
+    "title": "Radha KiTech",
+    "description": "Freelance web application for a home tiffin delivery business focused on hostel and PG students.",
+    "highlight": "Custom-built tiffin subscription service with user-friendly ordering interface.",
+    "tech": ["React", "Tailwind CSS", "Node.js", "Vercel"],
+    "links": {
+      "demo": "https://radhatiffins.vercel.app/",
+      "github": "https://github.com/Balaji30589kl/Radha-Enterprise.git"
+    },
+    "featured": true,
+    "category": "freelance"
+  },
+  {
+    "title": "Expense Tracker",
+    "description": "Full-stack MERN expense manager with authentication, CRUD operations, and advanced filtering.",
+    "tech": ["Next.js 14", "MongoDB", "Express", "Node.js", "Context API", "useReducer", "Bootstrap"],
+    "links": {
+      "demo": "https://expense-tracker-frontend-ra6v.onrender.com/",
+      "github": "https://github.com/Balaji30589kl/Expense-tracker.git"
+    },
+    "featured": false,
+    "category": "academic"
   },
   {
     "title": "Product Store – Backend Web Application",
     "description": "Developed a backend inventory management service with full CRUD operations and RESTful APIs. Focused on data validation and reliability.",
     "tech": ["Node.js", "Express.js", "MongoDB"],
     "links": {},
-    "featured": false
+    "featured": false,
+    "category": "academic"
   },
   {
     "title": "Online Shopping – Full Stack Application",
     "description": "Built a full-stack e-commerce platform with user authentication, product browsing, and cart features. Designed REST APIs for seamless data flow.",
     "tech": ["React", "Spring Boot", "Tailwind CSS"],
-    "links": {},
-    "featured": false
+    "links": {
+      "github": "https://github.com/Balaji30589kl/online-shopping.git"
+    },
+    "featured": false,
+    "category": "academic"
   }
 ]
 

@@ -21,10 +21,10 @@ const Projects = () => {
     };
   }, []);
 
-  const { featuredProjects, otherProjects } = useMemo(() => {
-    const featured = projects.filter((project) => project.featured);
-    const others = projects.filter((project) => !project.featured);
-    return { featuredProjects: featured, otherProjects: others };
+  const { freelanceProjects, academicProjects } = useMemo(() => {
+    const freelance = projects.filter((project) => project.category === 'freelance');
+    const academic = projects.filter((project) => project.category === 'academic');
+    return { freelanceProjects: freelance, academicProjects: academic };
   }, [projects]);
 
   return (
@@ -38,12 +38,19 @@ const Projects = () => {
       >
         <SectionHeading
           eyebrow="Projects"
-          title="Featured projects that explore interactive storytelling."
-          description="A curated selection of case studies blending React, motion design, and emerging tech. Each project is crafted with a systems mindset and high attention to detail."
+          title="Building real-world solutions across academic and freelance domains."
+          description="A curated selection of projects showcasing full-stack development, backend systems, and client-facing applications."
         />
 
-        <div className="grid gap-8">
-          {featuredProjects.map((project) => (
+        {/* Freelance Projects */}
+        {freelanceProjects.length > 0 && (
+          <div className="space-y-6">
+            <div className="border-l-4 border-accent-purple pl-4">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Freelance Projects</h3>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Client work and live deployments</p>
+            </div>
+            <div className="grid gap-8">
+              {freelanceProjects.map((project) => (
             <Motion.article
               key={project.title}
               variants={scaleIn}
@@ -103,11 +110,19 @@ const Projects = () => {
               </Motion.div>
             </Motion.article>
           ))}
-        </div>
+            </div>
+          </div>
+        )}
 
-        {otherProjects.length > 0 && (
-          <Motion.div variants={fadeInUp} className="grid gap-6 md:grid-cols-2">
-            {otherProjects.map((project) => (
+        {/* Academic & Self Projects */}
+        {academicProjects.length > 0 && (
+          <div className="space-y-6">
+            <div className="border-l-4 border-accent-cyan pl-4">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">Academic & Self Projects</h3>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Learning-focused and exploratory builds</p>
+            </div>
+            <Motion.div variants={fadeInUp} className="grid gap-6 md:grid-cols-2">
+              {academicProjects.map((project) => (
               <div
                 key={project.title}
                 className="glass-panel flex flex-col gap-4 rounded-3xl border border-slate-200/60 bg-white/80 p-6 shadow-sm transition hover:-translate-y-1 hover:border-accent-cyan/50 hover:shadow-card-glow dark:border-white/10 dark:bg-slate-900/60 dark:hover:border-accent-purple/50"
@@ -126,16 +141,16 @@ const Projects = () => {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex items-center gap-3">
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
                   {project.links?.demo && (
                     <a
                       href={project.links.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-1 text-sm font-medium text-accent-cyan transition hover:underline"
+                      className="group inline-flex items-center gap-2 rounded-full border border-accent-cyan/40 bg-gradient-to-r from-accent-cyan/5 to-accent-purple/5 px-4 py-2 text-sm font-semibold text-accent-cyan transition hover:border-accent-cyan/60 hover:from-accent-cyan/10 hover:to-accent-purple/10 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-accent-cyan/30 dark:hover:border-accent-cyan/50 dark:focus-visible:ring-offset-slate-950"
                     >
-                      Demo
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      Live Demo
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   )}
                   {project.links?.github && (
@@ -143,16 +158,17 @@ const Projects = () => {
                       href={project.links.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition hover:text-accent-cyan dark:text-slate-300"
+                      className="group inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-accent-cyan/40 hover:text-accent-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-white/15 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:text-accent-cyan dark:focus-visible:ring-offset-slate-950"
                     >
-                      <Github className="h-4 w-4" />
-                      Code
+                      <Github className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:scale-110" />
+                      GitHub
                     </a>
                   )}
                 </div>
               </div>
             ))}
-          </Motion.div>
+            </Motion.div>
+          </div>
         )}
       </Motion.div>
     </section>

@@ -14,7 +14,7 @@ const navItems = [
   { label: 'Certifications', target: '#certifications', type: 'section' },
   { label: 'Experience', target: '#experience', type: 'section' },
   { label: 'Contact', target: '#contact', type: 'section' },
-  { label: 'Blog', target: '/blog', type: 'route' },
+  // { label: 'Blog', target: '/blog', type: 'route' }, // TODO: Re-enable when Blog content is ready
 ];
 
 const Navbar = () => {

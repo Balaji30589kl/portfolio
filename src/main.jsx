@@ -13,7 +13,8 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'blog', element: <Blog /> },
+      // { path: 'blog', element: <Blog /> }, // TODO: Uncomment to re-enable Blog
+      { path: 'blog', element: <Home /> }, // Redirect /blog to home
     ],
   },
 ]);

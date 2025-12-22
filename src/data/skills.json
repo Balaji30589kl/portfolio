@@ -3,33 +3,25 @@
   "skills": [
     {
       "category": "Languages",
-      "items": ["Java", "C", "JavaScript"]
+      "items": ["Java", "Python", "C", "JavaScript", "SQL"]
     },
     {
-      "category": "Web",
+      "category": "Frontend",
       "items": ["HTML", "CSS", "Bootstrap", "Tailwind CSS", "React.js"]
     },
     {
       "category": "Backend",
-      "items": ["Node.js", "Express.js", "Spring Boot", "REST API Design", "JSON"]
+      "items": ["Node.js", "Express.js", "Spring Boot", "REST APIs", "MVC"]
     },
     {
-      "category": "Database",
-      "items": ["MySQL", "Oracle", "SQL", "MongoDB"]
-    },
-    {
-      "category": "Cloud Platforms",
-      "items": ["AWS (Basics)", "Vercel"]
+      "category": "Databases",
+      "items": ["MySQL", "MongoDB"]
     },
     {
       "category": "Tools & Platforms",
-      "items": ["Git", "GitHub", "VS Code", "Postman"]
+      "items": ["Git", "GitHub", "Postman", "VS Code", "AWS (Basics)", "Vercel"]
     }
   ],
-  "currentlyLearning": [
-    "Deep Learning fundamentals and model deployment",
-    "AI-driven app development with modern tooling",
-    "Cloud-native patterns on AWS"
-  ]
+  "currentlyLearning": []
 }
 

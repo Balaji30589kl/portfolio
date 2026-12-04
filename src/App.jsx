@@ -1,25 +1,47 @@
-import { Outlet, ScrollRestoration } from 'react-router-dom';
-import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import './App.css';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import Nav from './components/Nav.jsx';
+import Footer from './components/Footer.jsx';
+import ScrollProgress from './components/ScrollProgress.jsx';
+import CommandPalette from './components/CommandPalette.jsx';
+import BackToTop from './components/BackToTop.jsx';
+import Toaster from './components/Toaster.jsx';
 
-const App = () => (
-  <div className="relative min-h-screen bg-white text-slate-900 transition-colors duration-500 dark:bg-slate-950 dark:text-slate-100">
-    <div className="pointer-events-none fixed inset-0 -z-10 opacity-80">
-      <div className="h-full w-full bg-glow-gradient" />
-    </div>
+// Scroll to the hash target on navigation (e.g. "/#work" from a case study),
+// otherwise start each page at the top.
+const useScrollManager = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      const t = setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return undefined;
+  }, [pathname, hash]);
+};
 
-    <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(79,217,255,0.08),transparent_55%)]" />
-
-    <div className="relative z-10 flex min-h-screen flex-col">
-      <Navbar />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-16 md:px-10">
+const App = () => {
+  useScrollManager();
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-bg">
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <Nav />
+      <main id="main" className="flex-1">
         <Outlet />
       </main>
       <Footer />
+      <BackToTop />
+      <CommandPalette />
+      <Toaster />
     </div>
-    <ScrollRestoration />
-  </div>
-);
+  );
+};
 
 export default App;

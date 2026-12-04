@@ -1,20 +1,104 @@
-/* tailwind-force-rebuild */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
+@layer base {
+  :root {
+    --bg: 246 244 239;
+    --surface: 255 255 255;
+    --ink: 22 21 18;
+    --muted: 90 87 79;
+    --line: 221 216 205;
+    --accent: 196 72 14;
+    --grain-opacity: 0.045;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 15 15 14;
+    --surface: 24 24 22;
+    --ink: 236 234 228;
+    --muted: 152 149 140;
+    --line: 46 45 42;
+    --accent: 240 128 70;
+    --grain-opacity: 0.035;
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    position: relative;
+    isolation: isolate;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  /* Faint paper grain behind content; surfaces with their own background cover it. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.22);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media print {
+    body::before, header, .no-print { display: none !important; }
+    [style*='opacity'] { opacity: 1 !important; transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 }
 
-html {
-  @apply scroll-smooth;
-}
-
-body {
-  @apply min-h-screen bg-white text-slate-900 antialiased transition-colors duration-500 selection:bg-accent-cyan/20 selection:text-accent-cyan dark:bg-slate-950 dark:text-slate-100;
-}
-
-#root {
-  @apply min-h-screen;
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-6 md:px-10; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+  .display { @apply font-serif font-normal leading-[0.98] tracking-tightest; }
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  /* .link-g also underlines when its parent .group is hovered (e.g. a card title). */
+  .link-u:hover, .link-g:hover, .group:hover .link-g { background-size: 100% 1px; }
+  .link-g {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted; }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,transform,box-shadow] duration-200 active:scale-[0.98];
+  }
+  .btn-primary { @apply btn bg-ink text-bg shadow-[0_1px_2px_rgb(var(--ink)/0.2)] hover:bg-accent dark:shadow-none; }
+  .btn-ghost { @apply btn border border-line bg-surface/70 text-ink hover:border-ink dark:bg-transparent; }
+  /* Raised surface: soft shadow in light mode, border only in dark. */
+  .card {
+    @apply border border-line bg-surface;
+    box-shadow: 0 1px 2px rgb(var(--ink) / 0.04), 0 10px 30px -16px rgb(var(--ink) / 0.14);
+  }
+  .dark .card { box-shadow: none; }
+  .dot-grid {
+    background-image: radial-gradient(rgb(var(--ink) / 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 35% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 75% 65% at 35% 30%, #000 30%, transparent 75%);
+  }
+  .dark .dot-grid { background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1px); }
 }

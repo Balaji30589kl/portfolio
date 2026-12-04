@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import App from './App.jsx';
 import Home from './pages/Home.jsx';
-import Blog from './pages/Blog.jsx';
-import { ThemeProvider } from './context/ThemeContext.jsx';
+import CaseStudy from './pages/CaseStudy.jsx';
+import NotFound from './pages/NotFound.jsx';
 import './index.css';
 
 const router = createBrowserRouter([
@@ -13,16 +13,16 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <Home /> },
-      // { path: 'blog', element: <Blog /> }, // TODO: Uncomment to re-enable Blog
-      { path: 'blog', element: <Home /> }, // Redirect /blog to home
+      // Old name of FiTrack; keeps previously shared links working.
+      { path: 'work/expense-tracker', element: <Navigate to="/work/fitrack" replace /> },
+      { path: 'work/:slug', element: <CaseStudy /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ]);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <RouterProvider router={router} />
   </StrictMode>,
 );

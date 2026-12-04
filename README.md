@@ -1,16 +1,35 @@
-# React + Vite
+# S Balaji Rao · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio: [balaji-portfolio-flax.vercel.app](https://balaji-portfolio-flax.vercel.app)
 
-Currently, two official plugins are available:
+React 19 · Vite · Tailwind CSS · React Router · Framer Motion
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run locally
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing content
 
-## Expanding the ESLint configuration
+All content lives in two files. Every figure in them comes from the resume or a project's own documentation.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/data/site.js`: profile, signals, experience, skills, credentials, education
+- `src/data/projects.js`: case studies (one object per project; each gets a page at `/work/<slug>`)
+
+The resume served by the site is `public/resume.pdf`.
+
+## Contact form
+
+The form uses EmailJS and only renders when these variables are set (otherwise the page shows email and links only):
+
+```
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+## Deploy
+
+Vercel. `vercel.json` rewrites routes such as `/work/studynest` to `index.html` so case-study links work on refresh.
